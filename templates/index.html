@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Pulse</title>
+    <link rel="icon" type="image/png" href="https://www.gstatic.com/images/branding/product/1x/bigquery_64dp.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Background Gradient Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <img src="https://www.gstatic.com/images/branding/product/1x/bigquery_64dp.png" alt="BigQuery Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>BigQuery <span>Release Pulse</span></h1>
+                    <p>Track, filter, and share the latest Google BigQuery updates</p>
+                </div>
+            </div>
+            
+            <div class="action-area">
+                <button id="refresh-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-arrows-rotate spinner-icon"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats / Control Panel -->
+        <div class="controls-panel">
+            <!-- Search & Filters -->
+            <div class="filters-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search updates (e.g. Gemini, external tables)...">
+                </div>
+                
+                <div class="filter-tags" id="type-filters">
+                    <button class="filter-tag active" data-type="all">All Updates</button>
+                    <button class="filter-tag" data-type="Feature">
+                        <span class="dot dot-feature"></span> Features
+                    </button>
+                    <button class="filter-tag" data-type="Change">
+                        <span class="dot dot-change"></span> Changes
+                    </button>
+                    <button class="filter-tag" data-type="Issue">
+                        <span class="dot dot-issue"></span> Issues
+                    </button>
+                    <button class="filter-tag" data-type="Announcement">
+                        <span class="dot dot-announcement"></span> Announcements
+                    </button>
+                    <button class="filter-tag" data-type="Breaking">
+                        <span class="dot dot-breaking"></span> Breaking
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback & Error Alerts -->
+        <div id="status-message" class="status-message hidden"></div>
+
+        <!-- Release Notes Feed Grid -->
+        <main class="feed-grid" id="notes-feed">
+            <!-- Shimmer loading placeholders -->
+            <div class="shimmer-card"></div>
+            <div class="shimmer-card"></div>
+            <div class="shimmer-card"></div>
+        </main>
+    </div>
+
+    <!-- Floating Action Bar for Selected Items -->
+    <div id="selection-bar" class="selection-bar hidden">
+        <div class="selection-info">
+            <span class="selection-count"><strong id="selected-count">0</strong> updates selected</span>
+        </div>
+        <div class="selection-actions">
+            <button id="clear-selection-btn" class="btn btn-secondary btn-sm">Clear Selection</button>
+            <button id="tweet-selected-btn" class="btn btn-twitter">
+                <i class="fa-brands fa-x-twitter"></i> Compose Tweet
+            </button>
+        </div>
+    </div>
+
+    <!-- Tweet Customizer Modal -->
+    <div id="tweet-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-brands fa-x-twitter"></i> Compose Tweet</h2>
+                <button id="close-modal-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Share selected BigQuery release updates with your network. Customize your text below:</p>
+                
+                <div class="tweet-box-container">
+                    <textarea id="tweet-textarea" rows="8" placeholder="What's happening in BigQuery?"></textarea>
+                    
+                    <div class="tweet-footer">
+                        <span id="char-counter" class="char-counter">0 / 280</span>
+                    </div>
+                </div>
+
+                <div class="tweet-preview-tips">
+                    <p><strong>💡 Pro-tip:</strong> Add hashtags like <span class="tag-pill">#BigQuery</span> <span class="tag-pill">#GoogleCloud</span> <span class="tag-pill">#DataAnalytics</span> to reach a wider audience.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="copy-tweet-btn" class="btn btn-secondary">
+                    <i class="fa-solid fa-copy"></i> Copy Text
+                </button>
+                <button id="post-tweet-btn" class="btn btn-twitter-primary">
+                    <i class="fa-brands fa-x-twitter"></i> Post to X
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
